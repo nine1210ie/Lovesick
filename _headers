@@ -13,6 +13,11 @@
   Pragma: no-cache
   Expires: 0
 
+/push-sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+
 /registerSW.js
   Cache-Control: public, max-age=0, must-revalidate
 

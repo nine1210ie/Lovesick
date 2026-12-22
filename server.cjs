@@ -39,6 +39,10 @@ async function startServer() {
   const cliHost = hostArgIdx !== -1 ? process.argv[hostArgIdx + 1] : "";
   const HOST = cliHost || process.env.HOST || "0.0.0.0";
   app.use(import_express.default.json({ limit: "50mb" }));
+  app.use((_req, res, next) => {
+    res.setHeader("X-Lovesick-Backend", "1");
+    next();
+  });
   const normalizeApiBaseUrl = (urlStr) => {
     const raw = (urlStr || "").trim().replace(/\/+$/, "");
     if (!raw) return "";
