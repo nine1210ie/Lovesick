@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lovesick" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Lovesick小手机</title>
+    <meta name="description" content="Lovesick模拟小手机。" />
+    <meta property="og:title" content="Lovesick小手机" />
+    <meta property="og:description" content="Lovesick模拟小手机。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Gracefully ignore WebSocket / HMR / transient WebKit 'Load failed' errors per environment guidelines
+      (function() {
+        function isIgnorableNetworkOrHmrError(text) {
+          if (!text || typeof text !== 'string') return false;
+          return (
+            text.indexOf('WebSocket') !== -1 ||
+            text.indexOf('vite:ws') !== -1 ||
+            text.indexOf('@vite/client') !== -1 ||
+            text.indexOf('client.mjs') !== -1 ||
+            text.indexOf('Load failed') !== -1 ||
+            text.indexOf('Failed to fetch') !== -1 ||
+            text.indexOf('NetworkError') !== -1 ||
+            text.indexOf('Importing a module script failed') !== -1 ||
+            text.indexOf('dynamically imported module') !== -1
+          );
+        }
+
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event && event.reason;
+          var msg = (reason && (reason.message || reason.stack || String(reason))) || String(reason || '');
+          if (isIgnorableNetworkOrHmrError(msg)) {
+            event.preventDefault();
+            if (event.stopPropagation) event.stopPropagation();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+          }
+        }, true);
+
+        window.addEventListener('error', function(event) {
+          var msg = (event && (event.message || '')) || '';
+          var errObj = event && event.error;
+          var errMsg = (errObj && (errObj.message || errObj.stack || String(errObj))) || '';
+          var filename = (event && (event.filename || '')) || '';
+          if (
+            isIgnorableNetworkOrHmrError(msg) ||
+            isIgnorableNetworkOrHmrError(errMsg) ||
+            isIgnorableNetworkOrHmrError(filename)
+          ) {
+            event.preventDefault();
+            if (event.stopPropagation) event.stopPropagation();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+          }
+        }, true);
+
+        var origConsoleError = console.error;
+        if (typeof origConsoleError === 'function') {
+          console.error = function() {
+            try {
+              var combined = Array.prototype.slice.call(arguments).map(function(arg) {
+                if (!arg) return '';
+                if (typeof arg === 'string') return arg;
+                return arg.message || arg.stack || String(arg);
+              }).join(' ');
+              if (isIgnorableNetworkOrHmrError(combined)) {
+                return;
+              }
+            } catch (e) {}
+            return origConsoleError.apply(console, arguments);
+          };
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BSjAoSLs.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/splash-audio-asset-wBZINQ7J.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Di1lnccp.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
